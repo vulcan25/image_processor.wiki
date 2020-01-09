@@ -1,4 +1,11 @@
-# Support has been added for a Telegram bot.
+# Telegram bot
+
+This is a telegram bot which uses the `processor` service.  You can send an image to the bot (from your gallery or camera) and the bot will reply with the `object_string`:
+
+![Telegram Screencap](https://i.imgur.com/DsWu9Ui.jpg)
+
+This uses the library [python-telegram-bot](https://github.com/python-telegram-bot/python-telegram-bot) (supports `v12`)  You should check their Wiki for more info, and probably familiarise yourself with the [rate limits](https://github.com/python-telegram-bot/python-telegram-bot/wiki/Avoiding-flood-limits).
+
 
 ## Pre-configuration.
 
@@ -43,7 +50,7 @@ My script also contains an echo function which isn't restricted, allowing you to
    ```
    *`LIST_OF_ADMINS=1987654,145723` is also a valid format for multiple users (probably not required for now)*
 
-5. You can retest the container by launching with the same docker-compose command as before.
+5. You can re-test the container by launching with the same docker-compose command as before.
 
    `docker-compose  -f tg-docker-compose.yml up --build`
 
@@ -54,7 +61,7 @@ My script also contains an echo function which isn't restricted, allowing you to
    telegram_1  | About to poll...
    ```
 
-6. This is no good on it's own, as the telegram container will use the `proccesing` service's API to do image processing.  So kill that compose command, and now launch the service fully with:
+6. This is no good on its own, as the telegram container will use the `proccesing` service's API to do image processing.  So kill that compose command, and now launch the service fully with:
 
    `docker-compose  -f docker-compose.yml -f tg-docker-compose.yml up`
 
@@ -62,4 +69,4 @@ My script also contains an echo function which isn't restricted, allowing you to
 
 Finally, back on the telegram app you should be able to share a photo with the bot, and then get `object_string` relayed back through the chat.  This is quite convenient, as you can actually take a photo within the app:
 
-![Telegram Screencap](https://i.imgur.com/DsWu9Ui.jpg)
+
